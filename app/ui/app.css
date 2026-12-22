@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3f3f3;
+  --text: #1b1b1b;
+  --muted: #5d5d5d;
+  --line: #e0e0e0;
+  --rail: #8a8a8a;
+  --accent: #005fb8;
+  --on-accent: #fff;
+  --field: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202020;
+    --text: #fff;
+    --muted: #b4b4b4;
+    --line: #383838;
+    --rail: #8b8b8b;
+    --accent: #60cdff;
+    --on-accent: #000;
+    --field: #2d2d2d;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+header, footer { padding: 16px 20px; }
+header { border-bottom: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); }
+main { flex: 1; overflow-y: auto; padding: 16px 20px; }
+h1 { font-size: 20px; line-height: 28px; font-weight: 600; overflow-wrap: anywhere; }
+h2 { font-size: 14px; font-weight: 600; }
+.label, .hint, .empty, .status, footer p { color: var(--muted); }
+.label, footer p, .status { font-size: 12px; line-height: 16px; }
+.hint, .empty { margin-top: 4px; }
+footer p { margin-top: 8px; }
+ul { list-style: none; padding: 0; margin-top: 8px; }
+li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+li:last-child { border-bottom: 0; }
+.title { display: flex; align-items: center; gap: 16px; }
+.name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.status { margin-top: 2px; }
+.controls {
+  display: grid;
+  grid-template-columns: 52px 1fr 64px;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 10px;
+  color: var(--muted);
+}
+output, .ms { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+.ms { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+input[type="number"] {
+  width: 42px;
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-bottom-color: var(--rail);
+  border-radius: 4px;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button { display: none; }
+
+/* Switch, sized like the Windows 11 one. */
+input[role="switch"] {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 20px;
+  border: 1px solid var(--rail);
+  border-radius: 10px;
+}
+input[role="switch"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--muted);
+  transition: transform 120ms ease-out;
+}
+input[role="switch"]:checked { background: var(--accent); border-color: var(--accent); }
+input[role="switch"]:checked::after { transform: translateX(20px); background: var(--on-accent); }
+
+/* Slider with the live level drawn inside its track, under the thumb. */
+.slider { position: relative; height: 24px; }
+.slider input {
+  appearance: none;
+  position: relative;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+}
+.slider input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--text), var(--text)) left / var(--level, 0%) 2px no-repeat,
+    linear-gradient(to right, var(--accent) var(--value, 0%), var(--line) var(--value, 0%));
+}
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 7px;
+  background: var(--accent);
+}
+.meter { height: 3px; margin-top: 10px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--text); opacity: 0.55; }
+
+dialog {
+  margin: auto;
+  max-width: 320px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--text);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.4); }
+dialog p { margin-top: 8px; color: var(--muted); }
+dialog form { margin-top: 16px; text-align: right; }
+dialog button {
+  min-width: 96px;
+  min-height: 32px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+}
+
+.check { display: flex; align-items: center; gap: 8px; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

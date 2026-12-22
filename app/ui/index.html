@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Dual Audio Manager</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <p class="label">Windows is playing through</p>
+    <h1 id="source">&nbsp;</h1>
+    <div class="meter" aria-hidden="true"><i id="source-level"></i></div>
+  </header>
+
+  <main>
+    <h2>Also play on</h2>
+    <p class="hint" id="hint" hidden></p>
+    <ul id="devices"></ul>
+    <p class="empty" id="empty" hidden>No other outputs found. Connect headphones or a speaker and it will appear here.</p>
+  </main>
+
+  <footer>
+    <label class="check"><input type="checkbox" id="autostart"> Start when I sign in to Windows</label>
+    <p>Closing keeps audio playing. Quit from the tray icon.</p>
+  </footer>
+
+  <dialog id="notice" aria-labelledby="notice-title">
+    <h2 id="notice-title">Still running in the tray</h2>
+    <p>Audio keeps playing. To close the app, right-click its tray icon and choose Quit.</p>
+    <form method="dialog"><button autofocus>Got it</button></form>
+  </dialog>
+
+  <template id="row">
+    <li>
+      <label class="title">
+        <span class="name"></span>
+        <input type="checkbox" role="switch" class="enabled">
+      </label>
+      <p class="status" hidden></p>
+      <div class="controls">
+        <span>Volume</span>
+        <div class="slider"><input type="range" class="volume" min="0" max="100"></div>
+        <output class="percent"></output>
+        <span>Delay</span>
+        <div class="slider"><input type="range" class="delay" min="0" max="500" step="5"></div>
+        <label class="ms"><input type="number" class="delay-ms" min="0" max="500" step="5"> ms</label>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
