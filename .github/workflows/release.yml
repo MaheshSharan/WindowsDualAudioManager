@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    name: Verify
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Build installer and draft the release
+    needs: verify
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Release notes are read from the commits since the previous tag.
+          fetch-depth: 0
+
+      - name: Check tag matches the app version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          declared=$(node -p "require('./app/tauri.conf.json').version")
+          if [ "$version" != "$declared" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $declared"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Write release notes
+        run: bash .github/scripts/release-notes.sh "$GITHUB_REF_NAME" > notes.md
+
+      - name: Build installer
+        working-directory: app
+        run: npx --yes @tauri-apps/cli@2.13.1 build -- --locked
+
+      - name: Name installer and write checksum
+        run: |
+          installer="WindowsDualAudioManager_v${VERSION}_Setup.exe"
+          cp "app/target/release/bundle/nsis/AudioDual_${VERSION}_x64-setup.exe" "$installer"
+          printf '\nSHA-256: %s\n' "$(sha256sum "$installer" | cut -d' ' -f1)" >> notes.md
+
+      # A draft, so nothing reaches users until a person publishes it.
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" "WindowsDualAudioManager_v${VERSION}_Setup.exe"
+          --draft --verify-tag --title "v${VERSION}" --notes-file notes.md

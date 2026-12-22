@@ -12,6 +12,10 @@ Play your PC's audio on several devices at once: speakers, headphones, HDMI, Blu
 
 Closing the window keeps audio playing. To quit, right-click the tray icon.
 
+## Install
+
+Download the installer from the [releases page](https://github.com/MaheshSharan/WindowsDualAudioManager/releases). It is not code signed, so Windows may warn before running it.
+
 ## Bluetooth delay
 
 Bluetooth plays later than wired devices, and the app cannot delay the Windows default device. Set the Bluetooth device as default, then add delay to the wired ones.
@@ -47,3 +51,7 @@ cargo run --release --manifest-path engine\Cargo.toml -- list
 ## Contributing and license
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). MIT, see [LICENSE.md](LICENSE.md).
+
+## Releasing
+
+Set the version in `app/tauri.conf.json` and both `Cargo.toml` files, including the `audiodual` dependency in `app/Cargo.toml`. Run `cargo check` for `engine` and `app` to update both lock files, commit, then push a `v<version>` tag. The workflow builds the installer and creates a draft release to review and publish. Notes come from the matching `CHANGELOG.md` section, or from the commit messages if there is none.
