@@ -1,0 +1,5 @@
+# Pinned so a new lint in a newer toolchain cannot break an unrelated change.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

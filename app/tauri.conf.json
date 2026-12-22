@@ -18,5 +18,10 @@
     ],
     "security": { "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost" }
   },
-  "bundle": { "active": false, "icon": ["icons/icon.ico"] }
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "publisher": "MaheshSharan"
+  }
 }
