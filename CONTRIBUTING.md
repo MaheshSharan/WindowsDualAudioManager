@@ -26,7 +26,7 @@ We use GitHub to host code, to track issues and feature requests, as well as acc
 
 ## Code Style
 
-- Follow standard C# coding conventions
+- Format with `cargo fmt` and keep `cargo clippy -- -D warnings` clean
 - Comment your code where necessary
 - Write meaningful commit messages
 
